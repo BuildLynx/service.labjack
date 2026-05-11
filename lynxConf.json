@@ -1,0 +1,6 @@
+{
+    "ServiceFile": "labjack_t4.py",
+    "ServiceObject": "service",
+    "UpstreamNodeHost": "host.docker.internal",
+    "UpstreamNodePort": 1883
+}

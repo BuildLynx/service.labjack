@@ -1,0 +1,2 @@
+lynx-sdk @ file:///D:/3X__STEM/31__Software/2026-01_Lynx/lynx-sdk-python
+labjack-ljm==1.23.0
