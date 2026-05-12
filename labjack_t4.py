@@ -12,7 +12,7 @@ kwargs = default_kwargs
 
 # =Open device here if needed=
 handle:int = ljm.openS(kwargs["device_type"], kwargs["connection_type"], kwargs["identifier"])
-ljm.startInterval(0, kwargs["interval_microseconds"])
+ljm.startInterval(handle, kwargs["interval_microseconds"])
 
 
 service = Service(
@@ -33,8 +33,8 @@ service = Service(
         }
     })
 def sample_voltage(request: InboundMessage, continue_sampling: Callable):
-    while continue_sampling():
-        ljm.waitForNextInterval(0)
+    while continue_sampling(default_interval=0.1):
+        ljm.waitForNextInterval(handle)
         yield {"voltage": ljm.eReadName(handle, "AIN0")}
 
 
